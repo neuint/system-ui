@@ -1,7 +1,8 @@
 {
-  "name": "system-ui",
+  "name": "@neuint/system-ui",
   "version": "0.0.1",
-  "description": "React components in a classic cyberpunk terminal style.",
+  "description": "React components in a terminal style.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {
@@ -15,6 +16,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],
