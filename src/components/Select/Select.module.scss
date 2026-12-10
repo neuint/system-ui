@@ -1,0 +1,80 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  position: relative;
+}
+
+.control {
+  @include tray;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  text-align: left;
+  color: rgb(var(--sui-t));
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+
+  &[data-size="small"] {
+    height: 24px;
+    font-size: 12px;
+  }
+  &[data-size="large"] {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+.value,
+.placeholder {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.placeholder {
+  color: rgb(var(--sui-td));
+}
+
+.chevron {
+  flex: none;
+  color: rgb(var(--sui-t2));
+  transition: transform 100ms ease-in-out;
+
+  [data-open] > & {
+    transform: rotate(180deg);
+  }
+}
+
+.list {
+  @include popup;
+}
+
+.option {
+  @include popup-item;
+
+  &[data-active] {
+    @include popup-item-active;
+  }
+  &[aria-selected="true"]::before {
+    content: "*";
+  }
+  &[aria-disabled="true"] {
+    color: rgb(var(--sui-td));
+    cursor: default;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-2px);
+  }
+}

@@ -1,0 +1,41 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  position: relative;
+  max-width: 68ch;
+  margin: 0;
+  font-weight: 400;
+  color: rgb(var(--sui-t2));
+
+  &[data-variant="title"] {
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: rgb(var(--sui-t));
+  }
+  &[data-variant="heading"] {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--sui-t));
+  }
+  &[data-variant="caption"] {
+    @include label;
+    color: rgb(var(--sui-td));
+  }
+  &[data-variant="code"] {
+    padding: 1px 6px;
+    color: rgb(var(--sui-t));
+    background: rgba(var(--sui-t), 0.05);
+  }
+}
+
+// Typing, painted by Text.tsx with the CSS Custom Highlight API: the part
+// not typed yet is transparent, and the cursor is the next character drawn
+// as a solid block in the text colour. Neither changes the layout.
+.root::highlight(sui-text-hidden) {
+  color: transparent;
+}
+
+.root::highlight(sui-text-cursor) {
+  background-color: currentColor;
+}

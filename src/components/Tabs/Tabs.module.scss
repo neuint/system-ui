@@ -1,0 +1,71 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  @include reduced-motion;
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid rgba(var(--sui-t2), 0.2);
+}
+
+.tab {
+  position: relative;
+  padding: 8px 14px;
+  font: inherit;
+  color: rgb(var(--sui-td));
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    color 100ms ease-in-out,
+    background-color 100ms ease-in-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 0;
+    height: 1px;
+    background: rgb(var(--sui-t2));
+    transition: width 100ms ease-in-out;
+  }
+  &:hover:not(:disabled) {
+    color: rgb(var(--sui-t2));
+    background: rgba(var(--sui-t), 0.03);
+  }
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -3px;
+  }
+  &[aria-selected="true"] {
+    color: rgb(var(--sui-t));
+    background: rgba(var(--sui-t), 0.05);
+
+    &::after {
+      width: 100%;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border: solid rgb(var(--sui-t2));
+      border-width: 1px 0 0 2px;
+    }
+  }
+  &:disabled {
+    color: rgba(var(--sui-td), 0.5);
+    cursor: default;
+  }
+}
+
+.panel {
+  padding: 16px 2px;
+  color: rgb(var(--sui-t2));
+}

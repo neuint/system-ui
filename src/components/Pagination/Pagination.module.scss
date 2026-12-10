@@ -1,0 +1,13 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgb(var(--sui-td));
+}
+
+.page {
+  min-width: 30px;
+}

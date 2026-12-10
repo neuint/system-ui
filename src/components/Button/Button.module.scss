@@ -1,0 +1,94 @@
+@use "../../styles/mixins" as *;
+
+.button {
+  @include root;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 9px;
+  white-space: nowrap;
+  color: rgb(var(--sui-t));
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  @include reduced-motion;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[data-size="small"] {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  &[data-size="large"] {
+    padding: 12px 13px;
+    font-size: 14px;
+  }
+
+  &:active:not(:disabled) {
+    color: rgb(var(--sui-t3));
+  }
+
+  &:disabled {
+    color: rgb(var(--sui-td));
+    cursor: default;
+  }
+}
+
+.button[data-variant="solid"],
+.button[data-variant="bordered"] {
+  @include bracket;
+
+  // Ticks that draw into full lines.
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 1px;
+    background: var(--sui-b);
+    transition: width 100ms ease-in-out;
+  }
+  &::before {
+    top: 0;
+    left: 12px;
+  }
+  &::after {
+    bottom: 0;
+    right: 12px;
+  }
+
+  &:hover:not(:disabled) {
+    --sui-b: rgb(var(--sui-t2));
+
+    &::before,
+    &::after {
+      width: calc(100% - 17px);
+    }
+  }
+
+  &:disabled {
+    --sui-b: rgba(var(--sui-t2), 0.2);
+  }
+}
+
+.button[data-variant="solid"] {
+  background-color: rgba(var(--sui-t), 0.05);
+
+  &:disabled {
+    background-color: rgba(var(--sui-t), 0.07);
+  }
+}
+
+.button[data-variant="ghost"] {
+  transition:
+    background-color 100ms ease-in-out,
+    color 100ms ease-in-out;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(var(--sui-t), 0.03);
+  }
+}

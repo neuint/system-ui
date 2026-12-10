@@ -1,0 +1,65 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  width: 100%;
+  border-top: 1px solid rgba(var(--sui-t2), 0.2);
+  @include reduced-motion;
+}
+
+.item {
+  border-bottom: 1px solid rgba(var(--sui-t2), 0.2);
+}
+
+.summary {
+  display: flex;
+  gap: 10px;
+  padding: 9px 4px;
+  list-style: none;
+  color: rgb(var(--sui-t2));
+  cursor: pointer;
+  transition:
+    color 100ms,
+    background-color 100ms;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::before {
+    content: "[+]";
+    color: rgb(var(--sui-td));
+  }
+  &:hover {
+    color: rgb(var(--sui-t));
+    background: rgba(var(--sui-t), 0.03);
+  }
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
+  }
+  .item[open] > & {
+    color: rgb(var(--sui-t));
+
+    &::before {
+      content: "[-]";
+      color: rgb(var(--sui-t2));
+    }
+  }
+}
+
+.content {
+  padding: 0 4px 12px 42px;
+  color: rgb(var(--sui-t2));
+  animation: reveal 140ms ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}

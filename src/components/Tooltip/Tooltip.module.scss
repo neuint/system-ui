@@ -1,0 +1,45 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include tones;
+  position: relative;
+  display: inline-flex;
+  @include reduced-motion;
+
+  &:hover .tip,
+  &:focus-within .tip {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tip {
+  @include font;
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 3px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: rgb(var(--sui-t));
+  background: var(--sui-surface, #0b100c);
+  border: 1px solid rgba(var(--sui-t2), 0.4);
+  pointer-events: none;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 100ms ease-in-out,
+    transform 100ms ease-in-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 5px;
+    background: rgba(var(--sui-t2), 0.4);
+  }
+}

@@ -1,0 +1,110 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/panel" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.75) 0 6px,
+    rgba(0, 0, 0, 0.65) 6px 12px
+  );
+}
+
+// Two masks, one growing from the top-right and one from the bottom-left.
+@mixin halves($size) {
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-position: top right, bottom left;
+  mask-repeat: no-repeat;
+  mask-size: $size, $size;
+}
+
+.dialog {
+  @include root;
+  @include panel;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  max-height: 100%;
+  background: var(--sui-surface, #0b100c);
+  outline: 0;
+  // The mask lives only in the keyframes, so nothing is clipped afterwards.
+  animation:
+    unfold 260ms ease-out backwards,
+    lamp 150ms 260ms steps(1) backwards;
+  @include reduced-motion;
+
+  > * {
+    animation: appear 1ms 260ms backwards;
+  }
+}
+
+.header {
+  @include panel-header;
+}
+
+.close {
+  margin-left: auto;
+  padding: 0 2px;
+  font: inherit;
+  color: rgb(var(--sui-t2));
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(var(--sui-t));
+    background: rgba(var(--sui-t), 0.07);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.body {
+  overflow: auto;
+  padding: 14px;
+}
+
+.footer {
+  @include panel-footer;
+}
+
+@keyframes unfold {
+  0% {
+    @include halves(0 1px);
+  }
+  40% {
+    @include halves(100% 1px);
+  }
+  100% {
+    @include halves(100% 51%);
+  }
+}
+
+// Quick double blink.
+@keyframes lamp {
+  0% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.2;
+  }
+  65% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,48 @@
+@use "mixins" as *;
+
+// The framed block shared by Card and Modal.
+@mixin panel {
+  position: relative;
+  border: 1px solid rgba(var(--sui-t2), 0.2);
+  color: rgb(var(--sui-t2));
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: solid rgb(var(--sui-t2));
+    pointer-events: none;
+  }
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  &::after {
+    right: -1px;
+    bottom: -1px;
+    border-width: 0 2px 2px 0;
+  }
+}
+
+@mixin panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(var(--sui-t2), 0.2);
+  color: rgb(var(--sui-t));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@mixin panel-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0 14px;
+  padding: 10px 0;
+  border-top: 1px dashed rgba(var(--sui-t2), 0.3);
+}

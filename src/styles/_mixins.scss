@@ -1,0 +1,217 @@
+@property --sui-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@mixin tone($t, $t2, $t3, $td) {
+  --sui-t: #{$t};
+  --sui-t2: #{$t2};
+  --sui-t3: #{$t3};
+  --sui-td: #{$td};
+}
+
+// Colour variables, picked by the element's data-type.
+@mixin tones {
+  @include tone("173, 255, 47", "156, 218, 62", "132, 190, 45", "95, 136, 33");
+
+  &[data-type="highlight"] {
+    @include tone("47, 241, 255", "48, 210, 222", "40, 179, 189", "27, 125, 132");
+  }
+  &[data-type="secondary"] {
+    @include tone("217, 217, 217", "189, 189, 189", "167, 167, 167", "122, 122, 122");
+  }
+  &[data-type="warning"] {
+    @include tone("255, 203, 47", "213, 172, 50", "195, 157, 44", "144, 115, 31");
+  }
+  &[data-type="danger"] {
+    @include tone("255, 25, 0", "227, 46, 46", "202, 32, 32", "135, 30, 30");
+  }
+}
+
+@mixin font {
+  box-sizing: border-box;
+  font-family: var(--sui-font, "Courier New", Courier, monospace);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@mixin root {
+  @include tones;
+  @include font;
+}
+
+@mixin label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@mixin focus-ring {
+  outline: 1px dashed rgba(var(--sui-t2), 0.6);
+  outline-offset: 3px;
+}
+
+// The button frame: [ ] side brackets drawn as backgrounds, coloured by --sui-b.
+@mixin bracket {
+  --sui-b: rgba(var(--sui-t2), 0.4);
+  position: relative;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b));
+  background-position: 0 0, 100% 0, 0 0, 0 100%, 100% 0, 100% 100%;
+  background-size: 2px 100%, 2px 100%, 5px 1px, 5px 1px, 5px 1px, 5px 1px;
+  background-repeat: no-repeat;
+  transition:
+    --sui-b 100ms ease-in-out,
+    background-color 100ms ease-in-out,
+    color 100ms ease-in-out;
+}
+
+// The field frame: left wall and baseline; top and right lines draw in on hover.
+@mixin tray {
+  --sui-b: rgba(var(--sui-t2), 0.4);
+  position: relative;
+  box-sizing: border-box;
+  background-color: rgba(var(--sui-t), 0.03);
+  background-image:
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b)),
+    linear-gradient(var(--sui-b), var(--sui-b));
+  background-position: 0 0, 0 100%, 0 0, 100% 100%, 12px 0, right 0 bottom 12px;
+  background-size: 1px 100%, 100% 1px, 5px 1px, 1px 5px, 2px 1px, 1px 2px;
+  background-repeat: no-repeat;
+  transition:
+    --sui-b 100ms ease-in-out,
+    background-color 100ms ease-in-out,
+    background-size 100ms ease-in-out;
+
+  // Focus line along the baseline.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: rgb(var(--sui-t2));
+    transition: width 100ms ease-in-out;
+  }
+
+  &:hover,
+  &:focus-within,
+  &[data-open] {
+    --sui-b: rgb(var(--sui-t2));
+    background-size: 1px 100%, 100% 1px, 5px 1px, 1px 5px, calc(100% - 12px) 1px,
+      1px calc(100% - 12px);
+  }
+
+  &:focus-within,
+  &[data-open] {
+    background-color: rgba(var(--sui-t), 0.06);
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  &[data-disabled] {
+    --sui-b: rgba(var(--sui-t2), 0.2);
+    color: rgb(var(--sui-td));
+    cursor: default;
+    background-size: 1px 100%, 100% 1px, 5px 1px, 1px 5px, 2px 1px, 1px 2px;
+  }
+}
+
+// Floating list used by Select and Menu.
+@mixin popup {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 0;
+  min-width: 100%;
+  list-style: none;
+  background: var(--sui-surface, #0b100c);
+  color: rgb(var(--sui-t));
+  animation: wipe 120ms ease-out both;
+
+  // No frame, only the two corner brackets.
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border: solid rgb(var(--sui-t2));
+  }
+  &::before {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+  &::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@mixin popup-item {
+  display: flex;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 10px;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  transition: background-color 100ms;
+
+  &::before {
+    content: " ";
+    white-space: pre;
+    width: 1ch;
+  }
+}
+
+@mixin popup-item-active {
+  background: rgba(var(--sui-t), 0.05);
+
+  &::before {
+    content: ">";
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before,
+    &::after,
+    & *,
+    & *::before,
+    & *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

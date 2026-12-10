@@ -1,0 +1,47 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  width: 240px;
+  @include reduced-motion;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: rgb(var(--sui-t2));
+}
+
+.track {
+  @include bracket;
+  height: 16px;
+  padding: 4px 7px;
+  overflow: hidden;
+}
+
+.bar {
+  position: relative;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--sui-t2)) 0 6px,
+    transparent 6px 8px
+  );
+  transition: width 300ms steps(8);
+}
+
+.loop {
+  width: 38px;
+  animation: loop 1.4s steps(26) infinite;
+}
+
+@keyframes loop {
+  from {
+    left: -40px;
+  }
+  to {
+    left: 100%;
+  }
+}

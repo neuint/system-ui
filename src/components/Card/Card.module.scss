@@ -1,0 +1,25 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/panel" as *;
+
+.root {
+  @include root;
+  @include panel;
+  width: 100%;
+  background: rgba(var(--sui-t), 0.02);
+}
+
+.header {
+  @include panel-header;
+}
+
+.extra {
+  margin-left: auto;
+}
+
+.body {
+  padding: 14px;
+}
+
+.footer {
+  @include panel-footer;
+}

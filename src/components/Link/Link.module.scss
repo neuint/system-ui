@@ -1,0 +1,17 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include tones;
+  color: rgb(var(--sui-t));
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--sui-t2), 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 100ms;
+
+  &:hover {
+    text-decoration-color: rgb(var(--sui-t2));
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

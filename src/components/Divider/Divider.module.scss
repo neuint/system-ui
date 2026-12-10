@@ -1,0 +1,25 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  @include label;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  color: rgb(var(--sui-td));
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(var(--sui-t2), 0.2);
+  }
+  &:empty {
+    gap: 0;
+    height: 1px;
+  }
+}

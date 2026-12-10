@@ -1,0 +1,172 @@
+@use "mixins" as *;
+
+// Shared by Checkbox, RadioGroup and Switch.
+.root {
+  @include root;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(var(--sui-t));
+  cursor: pointer;
+  user-select: none;
+  @include reduced-motion;
+
+  &[data-disabled] {
+    color: rgb(var(--sui-td));
+    cursor: default;
+  }
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+
+  &:focus-visible + span {
+    @include focus-ring;
+  }
+}
+
+.box {
+  @include bracket;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+
+  &::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: rgb(var(--sui-t));
+    transform: scale(0);
+    transition: transform 100ms ease-in-out;
+  }
+  .input:checked + &::after {
+    transform: scale(1);
+  }
+  .input:indeterminate + &::after {
+    height: 2px;
+    transform: scale(1);
+  }
+  .root:hover:not([data-disabled]) & {
+    --sui-b: rgb(var(--sui-t2));
+  }
+  .root[data-disabled] & {
+    --sui-b: rgba(var(--sui-t2), 0.2);
+
+    &::after {
+      background: rgb(var(--sui-td));
+    }
+  }
+}
+
+.diamond {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+  border: 1px solid rgba(var(--sui-t2), 0.4);
+  transform: rotate(45deg);
+  transition: border-color 100ms ease-in-out;
+
+  &::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: rgb(var(--sui-t));
+    transform: scale(0);
+    transition: transform 100ms ease-in-out;
+  }
+  .input:checked + & {
+    border-color: rgb(var(--sui-t2));
+
+    &::after {
+      transform: scale(1);
+    }
+  }
+  .root:hover:not([data-disabled]) & {
+    border-color: rgb(var(--sui-t2));
+  }
+  .root[data-disabled] & {
+    border-color: rgba(var(--sui-t2), 0.2);
+
+    &::after {
+      background: rgb(var(--sui-td));
+    }
+  }
+}
+
+.track {
+  @include bracket;
+  display: flex;
+  flex: none;
+  width: 38px;
+  height: 18px;
+  padding: 4px 6px;
+
+  &::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: rgba(var(--sui-t2), 0.4);
+    transition:
+      transform 100ms ease-in-out,
+      background-color 100ms ease-in-out;
+  }
+  .input:checked + & {
+    --sui-b: rgb(var(--sui-t2));
+    background-color: rgba(var(--sui-t), 0.05);
+
+    &::after {
+      background: rgb(var(--sui-t));
+      transform: translateX(16px);
+    }
+  }
+  .root:hover:not([data-disabled]) & {
+    --sui-b: rgb(var(--sui-t2));
+  }
+  .root[data-disabled] & {
+    --sui-b: rgba(var(--sui-t2), 0.2);
+
+    &::after {
+      background: rgb(var(--sui-td));
+    }
+  }
+}
+
+// ON / OFF text for a switch without a label.
+.state::after {
+  content: "OFF";
+  color: rgb(var(--sui-td));
+}
+
+.input:checked ~ .state::after {
+  content: "ON";
+  color: rgb(var(--sui-t));
+}
+
+.group {
+  @include root;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  @include label;
+  margin-bottom: 12px;
+  padding: 0;
+  color: rgb(var(--sui-t2));
+}

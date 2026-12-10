@@ -1,0 +1,46 @@
+@use "../../styles/mixins" as *;
+
+.control {
+  @include tray;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  color: rgb(var(--sui-t));
+  cursor: text;
+
+  &[data-size="small"] {
+    height: 24px;
+    font-size: 12px;
+  }
+  &[data-size="large"] {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+.prefix {
+  color: rgb(var(--sui-td));
+  user-select: none;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+  caret-color: rgb(var(--sui-t));
+  // Block caret where the browser supports it.
+  caret-shape: block;
+
+  &::placeholder {
+    color: rgb(var(--sui-td));
+    opacity: 1;
+  }
+}

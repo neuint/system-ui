@@ -1,0 +1,24 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+  @include reduced-motion;
+}
+
+.label {
+  @include label;
+  color: rgb(var(--sui-t2));
+}
+
+.message {
+  font-size: 11px;
+  color: rgb(var(--sui-td));
+}
+
+.error {
+  color: rgb(var(--sui-t2));
+}

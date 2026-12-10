@@ -1,0 +1,43 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgb(var(--sui-td));
+}
+
+.item {
+  display: flex;
+  gap: 8px;
+
+  & + &::before {
+    content: "/";
+  }
+}
+
+.link {
+  color: rgb(var(--sui-t2));
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 100ms;
+
+  &:hover {
+    color: rgb(var(--sui-t));
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.current {
+  color: rgb(var(--sui-t));
+}

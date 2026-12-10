@@ -1,0 +1,55 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  @include root;
+  position: relative;
+  display: inline-block;
+  @include reduced-motion;
+}
+
+.list {
+  @include popup;
+  min-width: 200px;
+}
+
+.item {
+  @include popup-item;
+
+  // An item with its own tone overrides the menu's.
+  &[data-type] {
+    @include tones;
+    color: rgb(var(--sui-t));
+  }
+
+  &:hover:not(:disabled),
+  &:focus {
+    @include popup-item-active;
+  }
+  &:disabled {
+    color: rgb(var(--sui-td));
+    cursor: default;
+  }
+}
+
+.shortcut {
+  margin-left: auto;
+  padding-left: 16px;
+  font: inherit;
+  color: rgb(var(--sui-td));
+}
+
+.separator {
+  height: 1px;
+  margin: 4px 0;
+  border: 0;
+  background: rgba(var(--sui-t2), 0.2);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-2px);
+  }
+}
