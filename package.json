@@ -3,6 +3,19 @@
   "version": "0.0.1",
   "description": "React components in a terminal style.",
   "license": "MIT",
+  "homepage": "https://neuint.github.io/system-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neuint/system-ui.git"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "terminal",
+    "cyberpunk",
+    "design-system"
+  ],
   "type": "module",
   "exports": {
     ".": {
