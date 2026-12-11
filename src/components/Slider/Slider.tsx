@@ -17,6 +17,7 @@ export const Slider: FC<SliderProps> = ({
   hint,
   error,
   type,
+  size = 'medium',
   disabled,
   className,
   id: givenId,
@@ -43,29 +44,37 @@ export const Slider: FC<SliderProps> = ({
     >
       <div
         className={styles.root}
+        data-size={size}
         data-disabled={disabled || undefined}
-        style={{ '--sui-ratio': ratio } as CSSProperties}
+        style={
+          {
+            '--sui-ratio': ratio,
+            '--sui-digits': Math.max(String(min).length, String(max).length),
+          } as CSSProperties
+        }
       >
+        <div className={styles.track}>
+          <input
+            type="range"
+            id={id}
+            name={name}
+            aria-label={ariaLabel}
+            min={min}
+            max={max}
+            step={step}
+            value={current}
+            disabled={disabled}
+            className={styles.input}
+            onChange={(event) => setCurrent(Number(event.target.value))}
+          />
+          <span className={styles.line} />
+          <span className={styles.fill} />
+          <span className={styles.marks} />
+          <span className={styles.thumb} />
+        </div>
         <span className={styles.value} aria-hidden="true">
           {current}
         </span>
-        <input
-          type="range"
-          id={id}
-          name={name}
-          aria-label={ariaLabel}
-          min={min}
-          max={max}
-          step={step}
-          value={current}
-          disabled={disabled}
-          className={styles.input}
-          onChange={(event) => setCurrent(Number(event.target.value))}
-        />
-        <span className={styles.line} />
-        <span className={styles.fill} />
-        <span className={styles.marks} />
-        <span className={styles.thumb} />
       </div>
     </Field>
   );

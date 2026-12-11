@@ -168,4 +168,9 @@ describe('Checkbox, RadioGroup, Switch, Slider', () => {
     expect(onChange).toHaveBeenCalledWith(70);
     expect(screen.getByText('70')).toBeInTheDocument();
   });
+
+  it('takes the size of the inputs beside it', () => {
+    const { container } = render(<Slider label="Depth" size="small" />);
+    expect(container.querySelector('[data-size="small"]')).not.toBeNull();
+  });
 });

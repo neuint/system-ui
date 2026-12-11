@@ -1,4 +1,4 @@
-import type { Tone } from '../../types/common';
+import type { Size, Tone } from '../../types/common';
 import type { FieldMessageProps } from '../Field/Field.types';
 
 export type SliderProps = FieldMessageProps & {
@@ -9,6 +9,8 @@ export type SliderProps = FieldMessageProps & {
   max?: number;
   step?: number;
   type?: Tone;
+  /** The height of the control: the same as an Input of that size. */
+  size?: Size;
   disabled?: boolean;
   className?: string;
   id?: string;
